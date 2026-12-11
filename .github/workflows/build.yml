@@ -37,7 +37,11 @@ jobs:
 
       - name: Rename JAR for clarity
         run: |
-          mv target/*.jar "target/${{ steps.maven_info.outputs.name }}-${{ steps.maven_info.outputs.version }}.jar"
+          JAR_FILE=$(find target -maxdepth 1 -name "*.jar" ! -name "original-*.jar" | head -n 1)
+          NEW_NAME="target/${{ steps.maven_info.outputs.name }}-${{ steps.maven_info.outputs.version }}.jar"
+          if [ "$JAR_FILE" != "$NEW_NAME" ]; then
+            mv "$JAR_FILE" "$NEW_NAME"
+          fi
 
       - name: Upload compiled plugin .jar to Artifacts
         uses: actions/upload-artifact@v4
