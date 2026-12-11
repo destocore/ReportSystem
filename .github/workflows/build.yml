@@ -21,23 +21,35 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
+      - name: Get Project Name and Version from pom.xml
+        id: maven_info
+        run: |
+          PROJECT_NAME=$(mvn help:evaluate -Dexpression=project.name -q -DforceStdout)
+          PROJECT_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
+          echo "name=$PROJECT_NAME" >> $GITHUB_OUTPUT
+          echo "version=$PROJECT_VERSION" >> $GITHUB_OUTPUT
+
       - name: Build with Maven
         run: mvn -B clean package --file pom.xml
 
       - name: Remove original unshaded JAR
         run: rm -f target/original-*.jar
 
+      - name: Rename JAR for clarity
+        run: |
+          mv target/*.jar "target/${{ steps.maven_info.outputs.name }}-${{ steps.maven_info.outputs.version }}.jar"
+
       - name: Upload compiled plugin .jar to Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ReportSystem-Plugin
+          name: ${{ steps.maven_info.outputs.name }}-${{ steps.maven_info.outputs.version }}
           path: target/*.jar
 
       - name: Upload .jar to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: "build-${{ github.run_number }}"
-          name: "ReportSystem Build #${{ github.run_number }}"
+          tag_name: "${{ steps.maven_info.outputs.name }}-v${{ steps.maven_info.outputs.version }}-b${{ github.run_number }}"
+          name: "${{ steps.maven_info.outputs.name }} v${{ steps.maven_info.outputs.version }} (Build #${{ github.run_number }})"
           draft: false
           prerelease: false
           files: target/*.jar
