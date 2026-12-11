@@ -73,7 +73,7 @@
 ## ⚡ Быстрый старт и установка
 
 ### 1. Установка на прокси (Velocity)
-1. Скачайте `ReportSystem.jar` во вкладке [Releases](https://github.com/destocore/ReportSystem/blob/velocity-4.3.1) .
+1. Скачайте `ReportSystem.jar` во вкладке [Releases](https://github.com/destocore/ReportSystem/blob/velocity-3.3.0).
 2. Поместите JAR-файл в папку `plugins/` вашего сервера Velocity.
 3. Перезапустите прокси для генерации `plugins/reportsystem/config.yml` и инициализации базы данных.
 
@@ -87,6 +87,6 @@
 
 ## 📱 Поддерживаемые версии
 # Velocity
-[![velocity-4.3.1 (BETA)](https://img.shields.io/badge/velocity%204.3.1-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/velocity-4.3.1)
+[![velocity-4.3.1 (BETA)](https://img.shields.io/badge/velocity%204.3.1-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/velocity-3.3.0)
 # Spigot
 [![Spigot 1.20-1.20.11 (Teleporter) (BETA)](https://img.shields.io/badge/spigoty%20[1.20%20%E2%80%93%201.20.11]-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/spigot-1.20)

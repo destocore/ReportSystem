@@ -73,7 +73,7 @@ The default configuration layer initializes at: `plugins/reportsystem/config.yml
 ## ⚡ Quick Start & Deployment
 
 ### 1. Proxy Installation (Velocity)
-1. Download `ReportSystem.jar` from the [Releases](https://github.com/destocore/ReportSystem/blob/velocity-4.3.1) tab.
+1. Download `ReportSystem.jar` from the [Releases](https://github.com/destocore/ReportSystem/blob/velocity-3.3.0) tab.
 2. Place the JAR archive into your Velocity `plugins/` directory.
 3. Restart the proxy to generate `plugins/reportsystem/config.yml` and initialize the database schema.
 
@@ -87,6 +87,6 @@ The default configuration layer initializes at: `plugins/reportsystem/config.yml
 
 ## 📱 Supported Versions
 # Velocity
-[![velocity-4.3.1 (BETA)](https://img.shields.io/badge/velocity%204.3.1-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/velocity-4.3.1)
+[![velocity-3.3.0+ (BETA)](https://img.shields.io/badge/velocity%203.3.0+-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/velocity-3.3.0)
 # Spigot
 [![Spigot 1.20-1.20.11 (Teleporter) (BETA)](https://img.shields.io/badge/spigoty%20[1.20%20%E2%80%93%201.20.11]-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/spigot-1.20)
