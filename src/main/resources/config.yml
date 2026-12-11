@@ -1,0 +1,22 @@
+database:
+  type: "sqlite"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "reports"
+    username: "root"
+    password: ""
+
+settings:
+  teleport-enabled: true
+
+messages:
+  prefix: "&c[Report] &r"
+  only-players: "&cOnly players can execute this command!"
+  no-permission: "&cYou do not have permission to do that!"
+  usage-report: "&eUsage: /report <player> <reason>"
+  player-offline: "&cPlayer &e%player% &cis currently offline!"
+  self-report: "&cYou cannot report yourself!"
+  report-sent: "&aYour report against &e%target% &ahas been submitted! Reason: &f%reason%"
+  admin-notify: "&c[New Report] &e%sender% &7-> &c%target%&7: &f%reason%"
+  reports-empty: "&aThere are no active reports!"

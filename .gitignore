@@ -1,0 +1,10 @@
+target/
+dependency-reduced-pom.xml
+
+.idea/
+*.iml
+out/
+
+*.db
+*.sqlite
+*.log
