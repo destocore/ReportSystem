@@ -79,7 +79,7 @@
 
 ### 2. Установка моста на игровые серверы (Опционально — Paper / Spigot)
 *Требуется только если в конфиге включено `settings.teleport-enabled: true`.*
-1. Скачайте `ReportSystemTeleporter.jar` из раздела [Releases](https://github.com/destocore/ReportSystem/blob/spigot-1.20).
+1. Скачайте `ReportSystemTeleporter.jar` из раздела [Releases](https://github.com/destocore/ReportSystemTeleporter/blob/spigot-1.20).
 2. Поместите файл в папку `plugins/` всех бэкенд-серверов (Lobby, Survival и т.д.).
 3. Выдайте право `reportsystem.admin` модераторам на Velocity и игровых серверах.
 
@@ -88,5 +88,3 @@
 ## 📱 Поддерживаемые версии
 # Velocity
 [![velocity-4.3.1 (BETA)](https://img.shields.io/badge/velocity%204.3.1-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/velocity-3.3.0)
-# Spigot
-[![Spigot 1.20-1.21.11 (Teleporter) (BETA)](https://img.shields.io/badge/spigoty%20[1.20%20%E2%80%93%201.20.11]-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/spigot-1.20)
