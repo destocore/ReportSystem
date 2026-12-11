@@ -89,4 +89,4 @@ The default configuration layer initializes at: `plugins/reportsystem/config.yml
 # Velocity
 [![velocity-3.3.0+ (BETA)](https://img.shields.io/badge/velocity%203.3.0+-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/velocity-3.3.0)
 # Spigot
-[![Spigot 1.20-1.20.11 (Teleporter) (BETA)](https://img.shields.io/badge/spigoty%20[1.20%20%E2%80%93%201.20.11]-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/spigot-1.20)
+[![Spigot 1.20-1.21.11 (Teleporter) (BETA)](https://img.shields.io/badge/spigoty%20[1.20%20%E2%80%93%201.20.11]-BETA-yellow.svg)](https://github.com/destocore/ReportSystem/blob/spigot-1.20)
