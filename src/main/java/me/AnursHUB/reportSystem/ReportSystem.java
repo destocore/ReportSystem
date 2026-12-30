@@ -5,15 +5,14 @@ import com.velocitypowered.api.command.CommandManager;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent;
-import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
+import java.util.concurrent.CompletableFuture;
 
-@Plugin(id = "reportsystem", name = "ReportSystem", version = "1.0")
 public class ReportSystem {
 
     @Inject
@@ -30,11 +29,12 @@ public class ReportSystem {
     private DatabaseManager database;
     public static final MinecraftChannelIdentifier TELEPORT_CHANNEL =
             MinecraftChannelIdentifier.from("reportsystem:teleport");
+
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
         this.config = new ConfigMananger(dataDirectory, "config.yml");
         server.getChannelRegistrar().register(TELEPORT_CHANNEL);
-        // Сначала регистрируем команды, чтобы они работали в любом случае
+
         CommandManager commandManager = server.getCommandManager();
         commandManager.register(
                 commandManager.metaBuilder("report").plugin(this).build(),
@@ -45,10 +45,21 @@ public class ReportSystem {
                 new ReportsListCommand(this)
         );
 
-        // Потом подключаем базу данных
         this.database = new DatabaseManager(this, dataDirectory);
 
-        logger.info("ReportSystem успешно запущен!");
+        logger.info("ReportSystem is working!");
+
+        // Асинхронная проверка обновлений (не тормозит запуск Velocity)
+        CompletableFuture.runAsync(() -> {
+            UpdateChecker checker = new UpdateChecker(this);
+            String updateUrl = checker.updateCheck(
+                    "https://raw.githubusercontent.com/destocore/ReportSystem/refs/heads/master/.data/LastVersion.txt",
+                    "https://github.com/destocore/ReportSystem/releases/latest"
+            );
+            if (updateUrl != null) {
+                logger.info("New version available! Download: {}", updateUrl);
+            }
+        });
     }
 
     @Subscribe

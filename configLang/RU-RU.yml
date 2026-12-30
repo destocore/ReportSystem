@@ -1,0 +1,55 @@
+database:
+  type: "sqlite"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "reports"
+    username: "root"
+    password: ""
+
+settings:
+  teleport-enabled: true
+  auto-check-update: true
+  date-format: "dd.MM HH:mm"
+
+messages:
+  prefix: "&c[Жалобы] &r"
+  only-players: "&cЭту команду могут использовать только игроки!"
+  no-permission: "&cУ вас недостаточно прав для выполнения этой команды!"
+  db-error: "&cОшибка: база данных не подключена!"
+  unknown-server: "Неизвестно"
+  usage-report: "&eИспользование: /report <игрок> <причина>"
+  player-offline: "&cИгрок &e%player% &cсейчас не в сети!"
+  self-report: "&cВы не можете отправить жалобу на самого себя!"
+  report-sent: "&aВаша жалоба на игрока &e%target% &aотправлена! Причина: &f%reason%"
+  reports-empty: "&aАктивных жалоб пока нет!"
+
+  admin-notify:
+    text: "&c[Новая жалоба] &e%sender% &7-> &c%target%&7: &f%reason% &7[&b%server%&7]"
+    hover: "&eНажмите, чтобы посмотреть все жалобы на &c%target%"
+
+  reports-list:
+    header: "&6&l=== Список нарушителей (нажмите, чтобы открыть) ==="
+    status-online: "&a●"
+    status-offline: "&7●"
+    entry: " %status% &c&l%target% &7(жалоб: &e%count%&7) &a[Открыть]"
+    entry-hover: "&eНажмите, чтобы посмотреть все жалобы на &c%target%"
+
+  player-history:
+    empty: "&eНа игрока &c%target% &eнет активных жалоб."
+    header: "&6&l=== Жалобы на игрока &c&l%target% &6&l==="
+    entry: " &7[%time%] &8[&b%server%&8] &e%sender%&7: &f%reason%"
+    btn-back: "&e[« Назад]"
+    btn-back-hover: "&7Вернуться ко всем игрокам"
+    btn-tp: "  &b[➤ Телепортироваться]"
+    btn-tp-hover: "&bВключить режим наблюдателя и ТП к &e%target%"
+    btn-clear: "  &c[✖ Закрыть жалобы]"
+    btn-clear-hover: "&cУдалить все жалобы на игрока &e%target%"
+
+  admin-actions:
+    cleared: "&aВсе жалобы на игрока &e%target% &aуспешно удалены!"
+    tp-only-players: "&cТелепортация доступна только игрокам!"
+    tp-offline: "&cИгрок &e%target% &cсейчас не в сети!"
+    tp-no-server: "&cНе удалось определить сервер игрока!"
+    tp-connecting: "&eПодключение к серверу &b%server%&e..."
+    tp-failed: "&cНе удалось подключиться к серверу игрока!"

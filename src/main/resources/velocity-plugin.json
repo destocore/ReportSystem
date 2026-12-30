@@ -2,5 +2,5 @@
   "id": "reportsystem",
   "name": "ReportSystem",
   "version": "${version}",
-  "main": "NetShield.reportSystem.ReportSystem"
+  "main": "me.AnursHUB.reportSystem.ReportSystem"
 }

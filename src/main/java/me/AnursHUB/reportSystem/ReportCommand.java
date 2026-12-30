@@ -23,18 +23,18 @@ public class ReportCommand implements SimpleCommand {
     @Override
     public void execute(Invocation invocation) {
         if (plugin.getDatabase() == null) {
-            invocation.source().sendMessage(color("&cОшибка: база данных не подключена!"));
+            invocation.source().sendMessage(color(getMsg("messages.db-error", "&cError: database is not connected!")));
             return;
         }
 
         if (!(invocation.source() instanceof Player sender)) {
-            invocation.source().sendMessage(color(plugin.getConfig().getString("messages.only-players")));
+            invocation.source().sendMessage(color(getMsg("messages.only-players", "&cOnly players can execute this command!")));
             return;
         }
 
         String[] args = invocation.arguments();
         if (args.length < 2) {
-            sender.sendMessage(color(getPrefix() + plugin.getConfig().getString("messages.usage-report")));
+            sender.sendMessage(color(getPrefix() + getMsg("messages.usage-report", "&eUsage: /report <player> <reason>")));
             return;
         }
 
@@ -42,37 +42,45 @@ public class ReportCommand implements SimpleCommand {
         Optional<Player> targetOpt = plugin.getServer().getPlayer(targetName);
 
         if (targetOpt.isEmpty()) {
-            String msg = plugin.getConfig().getString("messages.player-offline").replace("%player%", targetName);
+            String msg = getMsg("messages.player-offline", "&cPlayer &e%player% &cis currently offline!")
+                    .replace("%player%", targetName);
             sender.sendMessage(color(getPrefix() + msg));
             return;
         }
 
         Player target = targetOpt.get();
         if (target.getUniqueId().equals(sender.getUniqueId())) {
-            sender.sendMessage(color(getPrefix() + plugin.getConfig().getString("messages.self-report")));
+            sender.sendMessage(color(getPrefix() + getMsg("messages.self-report", "&cYou cannot report yourself!")));
             return;
         }
 
         String reason = String.join(" ", Arrays.copyOfRange(args, 1, args.length));
 
+        String unknownServer = getMsg("messages.unknown-server", "Unknown");
         String serverName = sender.getCurrentServer()
                 .map(conn -> conn.getServerInfo().getName())
-                .orElse("Неизвестно");
+                .orElse(unknownServer);
 
         plugin.getDatabase().addReport(sender.getUsername(), target.getUsername(), reason, serverName).thenRun(() -> {
-            String sentMsg = plugin.getConfig().getString("messages.report-sent")
+            String sentMsg = getMsg("messages.report-sent", "&aYour report against &e%target% &ahas been submitted! Reason: &f%reason%")
                     .replace("%target%", target.getUsername())
                     .replace("%reason%", reason);
             sender.sendMessage(color(getPrefix() + sentMsg));
 
-            String notifyMsg = plugin.getConfig().getString("messages.admin-notify")
+            String notifyText = getMsg("messages.admin-notify.text", "&c[New Report] &e%sender% &7-> &c%target%&7: &f%reason% &7[&b%server%&7]")
                     .replace("%sender%", sender.getUsername())
                     .replace("%target%", target.getUsername())
                     .replace("%reason%", reason)
                     .replace("%server%", serverName);
 
-            Component alert = color(notifyMsg + " &7[&b" + serverName + "&7]")
-                    .hoverEvent(HoverEvent.showText(color("&eНажмите, чтобы посмотреть жалобы на &c" + target.getUsername())))
+            String notifyHover = getMsg("messages.admin-notify.hover", "&eClick to view all reports against &c%target%")
+                    .replace("%sender%", sender.getUsername())
+                    .replace("%target%", target.getUsername())
+                    .replace("%reason%", reason)
+                    .replace("%server%", serverName);
+
+            Component alert = color(notifyText)
+                    .hoverEvent(HoverEvent.showText(color(notifyHover)))
                     .clickEvent(ClickEvent.runCommand("/reports " + target.getUsername()));
 
             for (Player online : plugin.getServer().getAllPlayers()) {
@@ -97,7 +105,11 @@ public class ReportCommand implements SimpleCommand {
     }
 
     private String getPrefix() {
-        return plugin.getConfig().getString("messages.prefix", "&c[Report] ");
+        return plugin.getConfig().getString("messages.prefix", "&c[Report] &r");
+    }
+
+    private String getMsg(String path, String def) {
+        return plugin.getConfig().getString(path, def);
     }
 
     private Component color(String text) {
