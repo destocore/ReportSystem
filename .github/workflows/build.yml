@@ -2,7 +2,7 @@ name: Java CI/CD with Maven
 
 on:
   push:
-    branches: [ 'velocity-4.3.1' ]
+    branches: [ 'velocity-3.3.0' ]
 
 jobs:
   build:
